@@ -1,0 +1,393 @@
+--- Table: billing_document_cancellations ---
+CREATE TABLE "billing_document_cancellations" (
+"billingDocument" INTEGER,
+  "billingDocumentType" TEXT,
+  "creationDate" TEXT,
+  "creationTime" TEXT,
+  "lastChangeDateTime" TEXT,
+  "billingDocumentDate" TEXT,
+  "billingDocumentIsCancelled" INTEGER,
+  "cancelledBillingDocument" TEXT,
+  "totalNetAmount" REAL,
+  "transactionCurrency" TEXT,
+  "companyCode" TEXT,
+  "fiscalYear" INTEGER,
+  "accountingDocument" INTEGER,
+  "soldToParty" INTEGER
+)
+
+
+--- Table: billing_document_headers ---
+CREATE TABLE "billing_document_headers" (
+"billingDocument" INTEGER,
+  "billingDocumentType" TEXT,
+  "creationDate" TEXT,
+  "creationTime" TEXT,
+  "lastChangeDateTime" TEXT,
+  "billingDocumentDate" TEXT,
+  "billingDocumentIsCancelled" INTEGER,
+  "cancelledBillingDocument" TEXT,
+  "totalNetAmount" REAL,
+  "transactionCurrency" TEXT,
+  "companyCode" TEXT,
+  "fiscalYear" INTEGER,
+  "accountingDocument" INTEGER,
+  "soldToParty" INTEGER
+)
+
+
+--- Table: billing_document_items ---
+CREATE TABLE "billing_document_items" (
+"billingDocument" INTEGER,
+  "billingDocumentItem" INTEGER,
+  "material" TEXT,
+  "billingQuantity" INTEGER,
+  "billingQuantityUnit" TEXT,
+  "netAmount" REAL,
+  "transactionCurrency" TEXT,
+  "referenceSdDocument" INTEGER,
+  "referenceSdDocumentItem" INTEGER
+)
+
+Sample row:
+{'billingDocument': 90504298, 'billingDocumentItem': 10, 'material': 'B8907367041603', 'billingQuantity': 1, 'billingQuantityUnit': 'PC', 'netAmount': 533.05, 'transactionCurrency': 'INR', 'referenceSdDocument': 80738109, 'referenceSdDocumentItem': 10}
+
+--- Table: business_partners ---
+CREATE TABLE "business_partners" (
+"businessPartner" INTEGER,
+  "customer" INTEGER,
+  "businessPartnerCategory" INTEGER,
+  "businessPartnerFullName" TEXT,
+  "businessPartnerGrouping" TEXT,
+  "businessPartnerName" TEXT,
+  "correspondenceLanguage" TEXT,
+  "createdByUser" TEXT,
+  "creationDate" TEXT,
+  "creationTime" TEXT,
+  "firstName" TEXT,
+  "formOfAddress" INTEGER,
+  "industry" TEXT,
+  "lastChangeDate" TEXT,
+  "lastName" TEXT,
+  "organizationBpName1" TEXT,
+  "organizationBpName2" TEXT,
+  "businessPartnerIsBlocked" INTEGER,
+  "isMarkedForArchiving" INTEGER
+)
+
+
+--- Table: business_partner_addresses ---
+CREATE TABLE "business_partner_addresses" (
+"businessPartner" INTEGER,
+  "addressId" INTEGER,
+  "validityStartDate" TEXT,
+  "validityEndDate" TEXT,
+  "addressUuid" TEXT,
+  "addressTimeZone" TEXT,
+  "cityName" TEXT,
+  "country" TEXT,
+  "poBox" TEXT,
+  "poBoxDeviatingCityName" TEXT,
+  "poBoxDeviatingCountry" TEXT,
+  "poBoxDeviatingRegion" TEXT,
+  "poBoxIsWithoutNumber" INTEGER,
+  "poBoxLobbyName" TEXT,
+  "poBoxPostalCode" TEXT,
+  "postalCode" TEXT,
+  "region" TEXT,
+  "streetName" TEXT,
+  "taxJurisdiction" TEXT,
+  "transportZone" TEXT
+)
+
+Sample row:
+{'businessPartner': 310000108, 'addressId': 4605, 'validityStartDate': '2024-04-16T00:00:00.000Z', 'validityEndDate': '9999-12-31T23:59:59.000Z', 'addressUuid': 'af79c9a3-05bf-1ede-bef9-0812e7757c0e', 'addressTimeZone': 'INDIA', 'cityName': 'Lake Christopher', 'country': 'IN', 'poBox': '', 'poBoxDeviatingCityName': '', 'poBoxDeviatingCountry': '', 'poBoxDeviatingRegion': '', 'poBoxIsWithoutNumber': 0, 'poBoxLobbyName': '', 'poBoxPostalCode': '', 'postalCode': '18589', 'region': 'TS', 'streetName': '0171 Rebecca Glen', 'taxJurisdiction': '', 'transportZone': ''}
+
+--- Table: customer_company_assignments ---
+CREATE TABLE "customer_company_assignments" (
+"customer" INTEGER,
+  "companyCode" TEXT,
+  "accountingClerk" TEXT,
+  "accountingClerkFaxNumber" TEXT,
+  "accountingClerkInternetAddress" TEXT,
+  "accountingClerkPhoneNumber" TEXT,
+  "alternativePayerAccount" TEXT,
+  "paymentBlockingReason" TEXT,
+  "paymentMethodsList" TEXT,
+  "paymentTerms" TEXT,
+  "reconciliationAccount" INTEGER,
+  "deletionIndicator" INTEGER,
+  "customerAccountGroup" TEXT
+)
+
+Sample row:
+{'customer': 310000108, 'companyCode': 'ABCD', 'accountingClerk': '', 'accountingClerkFaxNumber': '', 'accountingClerkInternetAddress': '', 'accountingClerkPhoneNumber': '', 'alternativePayerAccount': '', 'paymentBlockingReason': '', 'paymentMethodsList': '', 'paymentTerms': '', 'reconciliationAccount': 15500010, 'deletionIndicator': 0, 'customerAccountGroup': 'Y101'}
+
+--- Table: customer_sales_area_assignments ---
+CREATE TABLE "customer_sales_area_assignments" (
+"customer" INTEGER,
+  "salesOrganization" TEXT,
+  "distributionChannel" TEXT,
+  "division" INTEGER,
+  "billingIsBlockedForCustomer" TEXT,
+  "completeDeliveryIsDefined" INTEGER,
+  "creditControlArea" TEXT,
+  "currency" TEXT,
+  "customerPaymentTerms" TEXT,
+  "deliveryPriority" INTEGER,
+  "incotermsClassification" TEXT,
+  "incotermsLocation1" TEXT,
+  "salesGroup" TEXT,
+  "salesOffice" TEXT,
+  "shippingCondition" TEXT,
+  "slsUnlmtdOvrdelivIsAllwd" INTEGER,
+  "supplyingPlant" TEXT,
+  "salesDistrict" TEXT,
+  "exchangeRateType" TEXT
+)
+
+Sample row:
+{'customer': 310000108, 'salesOrganization': 'ABCD', 'distributionChannel': '05', 'division': 99, 'billingIsBlockedForCustomer': '', 'completeDeliveryIsDefined': 0, 'creditControlArea': '', 'currency': 'INR', 'customerPaymentTerms': 'Z009', 'deliveryPriority': 0, 'incotermsClassification': 'FOR', 'incotermsLocation1': 'Millerborough', 'salesGroup': '', 'salesOffice': '', 'shippingCondition': '01', 'slsUnlmtdOvrdelivIsAllwd': 0, 'supplyingPlant': '', 'salesDistrict': '', 'exchangeRateType': 'M'}
+
+--- Table: journal_entry_items_accounts_receivable ---
+CREATE TABLE "journal_entry_items_accounts_receivable" (
+"companyCode" TEXT,
+  "fiscalYear" INTEGER,
+  "accountingDocument" INTEGER,
+  "glAccount" INTEGER,
+  "referenceDocument" INTEGER,
+  "costCenter" TEXT,
+  "profitCenter" TEXT,
+  "transactionCurrency" TEXT,
+  "amountInTransactionCurrency" REAL,
+  "companyCodeCurrency" TEXT,
+  "amountInCompanyCodeCurrency" REAL,
+  "postingDate" TEXT,
+  "documentDate" TEXT,
+  "accountingDocumentType" TEXT,
+  "accountingDocumentItem" INTEGER,
+  "assignmentReference" TEXT,
+  "lastChangeDateTime" TEXT,
+  "customer" INTEGER,
+  "financialAccountType" TEXT,
+  "clearingDate" TEXT,
+  "clearingAccountingDocument" TEXT,
+  "clearingDocFiscalYear" INTEGER
+)
+
+Sample row:
+{'companyCode': 'ABCD', 'fiscalYear': 2025, 'accountingDocument': 9400000220, 'glAccount': 15500020, 'referenceDocument': 90504219, 'costCenter': '', 'profitCenter': 'ABC001', 'transactionCurrency': 'INR', 'amountInTransactionCurrency': 897.03, 'companyCodeCurrency': 'INR', 'amountInCompanyCodeCurrency': 897.03, 'postingDate': '2025-04-02T00:00:00.000Z', 'documentDate': '2025-04-02T00:00:00.000Z', 'accountingDocumentType': 'RV', 'accountingDocumentItem': 1, 'assignmentReference': '', 'lastChangeDateTime': '2025-07-24T11:43:59.000Z', 'customer': 320000083, 'financialAccountType': 'D', 'clearingDate': '2025-04-02T00:00:00.000Z', 'clearingAccountingDocument': '9400635977', 'clearingDocFiscalYear': 2025}
+
+--- Table: outbound_delivery_headers ---
+CREATE TABLE "outbound_delivery_headers" (
+"actualGoodsMovementDate" TEXT,
+  "actualGoodsMovementTime" TEXT,
+  "creationDate" TEXT,
+  "creationTime" TEXT,
+  "deliveryBlockReason" TEXT,
+  "deliveryDocument" INTEGER,
+  "hdrGeneralIncompletionStatus" TEXT,
+  "headerBillingBlockReason" TEXT,
+  "lastChangeDate" TEXT,
+  "overallGoodsMovementStatus" TEXT,
+  "overallPickingStatus" TEXT,
+  "overallProofOfDeliveryStatus" TEXT,
+  "shippingPoint" TEXT
+)
+
+
+--- Table: outbound_delivery_items ---
+CREATE TABLE "outbound_delivery_items" (
+"actualDeliveryQuantity" INTEGER,
+  "batch" TEXT,
+  "deliveryDocument" INTEGER,
+  "deliveryDocumentItem" INTEGER,
+  "deliveryQuantityUnit" TEXT,
+  "itemBillingBlockReason" TEXT,
+  "lastChangeDate" REAL,
+  "plant" TEXT,
+  "referenceSdDocument" INTEGER,
+  "referenceSdDocumentItem" INTEGER,
+  "storageLocation" INTEGER
+)
+
+Sample row:
+{'actualDeliveryQuantity': 1, 'batch': '', 'deliveryDocument': 80738076, 'deliveryDocumentItem': 10, 'deliveryQuantityUnit': 'PC', 'itemBillingBlockReason': '', 'lastChangeDate': None, 'plant': 'WB05', 'referenceSdDocument': 740556, 'referenceSdDocumentItem': 10, 'storageLocation': 5031}
+
+--- Table: payments_accounts_receivable ---
+CREATE TABLE "payments_accounts_receivable" (
+"companyCode" TEXT,
+  "fiscalYear" INTEGER,
+  "accountingDocument" INTEGER,
+  "accountingDocumentItem" INTEGER,
+  "clearingDate" TEXT,
+  "clearingAccountingDocument" INTEGER,
+  "clearingDocFiscalYear" INTEGER,
+  "amountInTransactionCurrency" REAL,
+  "transactionCurrency" TEXT,
+  "amountInCompanyCodeCurrency" REAL,
+  "companyCodeCurrency" TEXT,
+  "customer" INTEGER,
+  "invoiceReference" REAL,
+  "invoiceReferenceFiscalYear" REAL,
+  "salesDocument" REAL,
+  "salesDocumentItem" REAL,
+  "postingDate" TEXT,
+  "documentDate" TEXT,
+  "assignmentReference" REAL,
+  "glAccount" INTEGER,
+  "financialAccountType" TEXT,
+  "profitCenter" TEXT,
+  "costCenter" REAL
+)
+
+Sample row:
+{'companyCode': 'ABCD', 'fiscalYear': 2025, 'accountingDocument': 9400000220, 'accountingDocumentItem': 1, 'clearingDate': '2025-04-02T00:00:00.000Z', 'clearingAccountingDocument': 9400635977, 'clearingDocFiscalYear': 2025, 'amountInTransactionCurrency': 897.03, 'transactionCurrency': 'INR', 'amountInCompanyCodeCurrency': 897.03, 'companyCodeCurrency': 'INR', 'customer': 320000083, 'invoiceReference': None, 'invoiceReferenceFiscalYear': None, 'salesDocument': None, 'salesDocumentItem': None, 'postingDate': '2025-04-02T00:00:00.000Z', 'documentDate': '2025-04-02T00:00:00.000Z', 'assignmentReference': None, 'glAccount': 15500020, 'financialAccountType': 'D', 'profitCenter': 'ABC001', 'costCenter': None}
+
+--- Table: plants ---
+CREATE TABLE "plants" (
+"plant" TEXT,
+  "plantName" TEXT,
+  "valuationArea" TEXT,
+  "plantCustomer" TEXT,
+  "plantSupplier" TEXT,
+  "factoryCalendar" TEXT,
+  "defaultPurchasingOrganization" TEXT,
+  "salesOrganization" TEXT,
+  "addressId" INTEGER,
+  "plantCategory" TEXT,
+  "distributionChannel" INTEGER,
+  "division" INTEGER,
+  "language" TEXT,
+  "isMarkedForArchiving" INTEGER
+)
+
+Sample row:
+{'plant': '1001', 'plantName': 'Lake Christopher Plant', 'valuationArea': '1001', 'plantCustomer': '1001', 'plantSupplier': '1001', 'factoryCalendar': 'IN', 'defaultPurchasingOrganization': '', 'salesOrganization': 'ABCD', 'addressId': 93, 'plantCategory': '', 'distributionChannel': 80, 'division': 99, 'language': 'EN', 'isMarkedForArchiving': 0}
+
+--- Table: products ---
+CREATE TABLE "products" (
+"product" TEXT,
+  "productType" TEXT,
+  "crossPlantStatus" TEXT,
+  "crossPlantStatusValidityDate" REAL,
+  "creationDate" TEXT,
+  "createdByUser" TEXT,
+  "lastChangeDate" TEXT,
+  "lastChangeDateTime" TEXT,
+  "isMarkedForDeletion" INTEGER,
+  "productOldId" TEXT,
+  "grossWeight" REAL,
+  "weightUnit" TEXT,
+  "netWeight" REAL,
+  "productGroup" TEXT,
+  "baseUnit" TEXT,
+  "division" INTEGER,
+  "industrySector" TEXT
+)
+
+Sample row:
+{'product': '3001456', 'productType': 'ZPKG', 'crossPlantStatus': '', 'crossPlantStatusValidityDate': None, 'creationDate': '2024-11-26T00:00:00.000Z', 'createdByUser': 'USER108', 'lastChangeDate': '2025-09-18T00:00:00.000Z', 'lastChangeDateTime': '2025-09-18T11:51:26.000Z', 'isMarkedForDeletion': 0, 'productOldId': 'WD-BOX-CG', 'grossWeight': 0.012, 'weightUnit': 'KG', 'netWeight': 0.01, 'productGroup': 'ZPKG004', 'baseUnit': 'PC', 'division': 2, 'industrySector': 'M'}
+
+--- Table: product_descriptions ---
+CREATE TABLE "product_descriptions" (
+"product" TEXT,
+  "language" TEXT,
+  "productDescription" TEXT
+)
+
+Sample row:
+{'product': '3001456', 'language': 'EN', 'productDescription': 'WB-CG CHARCOAL GANG'}
+
+--- Table: product_plants ---
+CREATE TABLE "product_plants" (
+"product" TEXT,
+  "plant" TEXT,
+  "countryOfOrigin" TEXT,
+  "regionOfOrigin" TEXT,
+  "productionInvtryManagedLoc" TEXT,
+  "availabilityCheckType" TEXT,
+  "fiscalYearVariant" TEXT,
+  "profitCenter" TEXT,
+  "mrpType" TEXT
+)
+
+Sample row:
+{'product': 'S8907367010814', 'plant': 'MP07', 'countryOfOrigin': '', 'regionOfOrigin': '', 'productionInvtryManagedLoc': '', 'availabilityCheckType': 'NC', 'fiscalYearVariant': '', 'profitCenter': 'ABC001', 'mrpType': 'ND'}
+
+--- Table: product_storage_locations ---
+CREATE TABLE "product_storage_locations" (
+"product" TEXT,
+  "plant" TEXT,
+  "storageLocation" TEXT,
+  "physicalInventoryBlockInd" TEXT,
+  "dateOfLastPostedCntUnRstrcdStk" REAL
+)
+
+Sample row:
+{'product': 'B8907367022152', 'plant': 'HR05', 'storageLocation': '5066', 'physicalInventoryBlockInd': '', 'dateOfLastPostedCntUnRstrcdStk': None}
+
+--- Table: sales_order_headers ---
+CREATE TABLE "sales_order_headers" (
+"salesOrder" INTEGER,
+  "salesOrderType" TEXT,
+  "salesOrganization" TEXT,
+  "distributionChannel" INTEGER,
+  "organizationDivision" INTEGER,
+  "salesGroup" TEXT,
+  "salesOffice" TEXT,
+  "soldToParty" INTEGER,
+  "creationDate" TEXT,
+  "createdByUser" TEXT,
+  "lastChangeDateTime" TEXT,
+  "totalNetAmount" REAL,
+  "overallDeliveryStatus" TEXT,
+  "overallOrdReltdBillgStatus" TEXT,
+  "overallSdDocReferenceStatus" TEXT,
+  "transactionCurrency" TEXT,
+  "pricingDate" TEXT,
+  "requestedDeliveryDate" TEXT,
+  "headerBillingBlockReason" TEXT,
+  "deliveryBlockReason" TEXT,
+  "incotermsClassification" TEXT,
+  "incotermsLocation1" TEXT,
+  "customerPaymentTerms" TEXT,
+  "totalCreditCheckStatus" TEXT
+)
+
+Sample row:
+{'salesOrder': 740506, 'salesOrderType': 'OR', 'salesOrganization': 'ABCD', 'distributionChannel': 5, 'organizationDivision': 99, 'salesGroup': '', 'salesOffice': '', 'soldToParty': 310000108, 'creationDate': '2025-03-31T00:00:00.000Z', 'createdByUser': 'USER786', 'lastChangeDateTime': '2025-03-31T06:42:38.786Z', 'totalNetAmount': 17108.25, 'overallDeliveryStatus': 'C', 'overallOrdReltdBillgStatus': '', 'overallSdDocReferenceStatus': '', 'transactionCurrency': 'INR', 'pricingDate': '2025-03-31T00:00:00.000Z', 'requestedDeliveryDate': '2025-03-31T00:00:00.000Z', 'headerBillingBlockReason': '', 'deliveryBlockReason': '', 'incotermsClassification': 'FOR', 'incotermsLocation1': 'Millerborough', 'customerPaymentTerms': 'Z009', 'totalCreditCheckStatus': ''}
+
+--- Table: sales_order_items ---
+CREATE TABLE "sales_order_items" (
+"salesOrder" INTEGER,
+  "salesOrderItem" INTEGER,
+  "salesOrderItemCategory" TEXT,
+  "material" TEXT,
+  "requestedQuantity" INTEGER,
+  "requestedQuantityUnit" TEXT,
+  "transactionCurrency" TEXT,
+  "netAmount" REAL,
+  "materialGroup" TEXT,
+  "productionPlant" TEXT,
+  "storageLocation" TEXT,
+  "salesDocumentRjcnReason" TEXT,
+  "itemBillingBlockReason" TEXT
+)
+
+Sample row:
+{'salesOrder': 740506, 'salesOrderItem': 10, 'salesOrderItemCategory': 'TAN', 'material': 'S8907367001003', 'requestedQuantity': 48, 'requestedQuantityUnit': 'PC', 'transactionCurrency': 'INR', 'netAmount': 9966.1, 'materialGroup': 'ZFG1001', 'productionPlant': '1920', 'storageLocation': 'V2S2', 'salesDocumentRjcnReason': '', 'itemBillingBlockReason': ''}
+
+--- Table: sales_order_schedule_lines ---
+CREATE TABLE "sales_order_schedule_lines" (
+"salesOrder" INTEGER,
+  "salesOrderItem" INTEGER,
+  "scheduleLine" INTEGER,
+  "confirmedDeliveryDate" TEXT,
+  "orderQuantityUnit" TEXT,
+  "confdOrderQtyByMatlAvailCheck" INTEGER
+)
+
+Sample row:
+{'salesOrder': 740506, 'salesOrderItem': 10, 'scheduleLine': 1, 'confirmedDeliveryDate': '2025-03-31T00:00:00.000Z', 'orderQuantityUnit': 'PC', 'confdOrderQtyByMatlAvailCheck': 48}
+
